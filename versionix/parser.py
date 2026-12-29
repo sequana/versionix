@@ -120,6 +120,14 @@ class Versionix:
         #    "version: v0.9.21
         # but returns X.Y.Z (or X.Y)
 
+        # Strip DOI references (e.g. "doi:10.1038/nbt.3988", "https://doi.org/10.1038/...")
+        # so citation identifiers are not mistaken for software versions.
+        string = re.sub(
+            r"(?:(?:https?://)?(?:dx\.)?doi\.org/|\bdoi\s*:\s*)\S+|\b10\.\d{4,9}/\S+",
+            "",
+            string,
+            flags=re.IGNORECASE,
+        )
         version = re.search(r"(v?[\d]+\.[\d]+(?:\.[\d]+)?[a-zA-Z0-9]*)", string).group(1)
         version = version.strip("v")
         return version
